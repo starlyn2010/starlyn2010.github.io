@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlyn Eliezer Rosario Reyes — Independent Researcher</title>
+<meta name="description" content="Starlyn Eliezer Rosario Reyes, independent researcher in Santo Domingo. Exact laws for Collatz-type maps and certified worst-case checks for learned game-playing policies.">
+<meta name="author" content="Starlyn Eliezer Rosario Reyes">
+<style>
+  :root {
+    --paper: #f7f4ee;
+    --ink: #1b1a17;
+    --muted: #6b655c;
+    --rule: #d8d1c4;
+    --accent: #8a2b2b;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #12110f;
+      --ink: #e9e4da;
+      --muted: #9a9387;
+      --rule: #35312b;
+      --accent: #e2a3a3;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 var(--serif);
+  }
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+  }
+  .kicker {
+    margin: 0 0 .6rem;
+    font: 600 .72rem/1 var(--sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 1.1rem 0 0;
+    font-size: 1.08rem;
+    color: var(--muted);
+    max-width: 34rem;
+  }
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem 1.1rem;
+    margin: 1.6rem 0 0;
+    padding: 1.1rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    font: .875rem/1.5 var(--sans);
+  }
+  .contact a { color: var(--ink); }
+  .contact .mail { color: var(--accent); }
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-underline-offset: .18em;
+  }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  section { margin-top: 3.2rem; }
+  h2 {
+    margin: 0 0 1.2rem;
+    padding-bottom: .55rem;
+    border-bottom: 1px solid var(--rule);
+    font: 600 .72rem/1 var(--sans);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  p { margin: 0 0 1rem; }
+  p:last-child { margin-bottom: 0; }
+  .works { margin: 0; padding: 0; list-style: none; }
+  .works li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: .2rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .works li:first-child { padding-top: 0; }
+  .works li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .year {
+    font: .78rem/1.7 var(--mono);
+    color: var(--muted);
+    padding-top: .12rem;
+  }
+  .work-title { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+  .work-meta {
+    margin: .45rem 0 0;
+    font: .8rem/1.55 var(--sans);
+    color: var(--muted);
+  }
+  .work-meta a { color: var(--muted); }
+  .work-meta a:hover { color: var(--accent); }
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--rule);
+    font: .8rem/1.6 var(--sans);
+    color: var(--muted);
+  }
+  @media (max-width: 30rem) {
+    main { padding-top: 3.2rem; }
+    .works li { grid-template-columns: 1fr; gap: .35rem; }
+    .year { padding-top: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="kicker">Independent Researcher</p>
+    <h1>Starlyn Eliezer Rosario Reyes</h1>
+    <p class="lead">
+      Two lines of work: the exact laws that govern Collatz-type orbits, and whether a
+      trained game-playing policy can be certified against every equally strong opponent.
+    </p>
+    <ul class="contact">
+      <li><a class="mail" href="mailto:starlyneliezerrosario@gmail.com">starlyneliezerrosario@gmail.com</a></li>
+      <li><a href="https://orcid.org/0009-0009-8597-5939">ORCID</a></li>
+      <li><a href="https://github.com/starlyn2010">GitHub</a></li>
+      <li>Santo Domingo, Dominican Republic</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>
+      I work without institutional affiliation from Santo Domingo, Dominican Republic. My
+      training is in machine learning and software engineering, and my research sits between
+      arithmetic dynamics and the reliability of learned policies.
+    </p>
+    <p>
+      In the Collatz work I derive exact residue laws for 2-adic valuations along orbits, prove
+      when they hold for almost every integer, and check the predictions at scale. In the
+      policy work I ask a narrower question: can a trained agent be shown to lose to any
+      equally strong opponent, and can it be repaired when it can.
+    </p>
+  </section>
+
+  <section>
+    <h2>Preprints</h2>
+    <ol class="works">
+      <li>
+        <span class="year">2026</span>
+        <div>
+          <p class="work-title">Prefix Cylinder Laws for the Generalized Collatz Family 3n + c: Algebraic Structure Preservation and Computational Verification</p>
+          <p class="work-meta">
+            Zenodo preprint · <a href="https://doi.org/10.5281/zenodo.21133797">doi:10.5281/zenodo.21133797</a>
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="year">2026</span>
+        <div>
+          <p class="work-title">A Modular Residue Framework for Orbitwise 2-Adic Valuations in Collatz Sequences: Exact Prefix Laws, a Density-One Bound, and Large-Scale Validation</p>
+          <p class="work-meta">
+            Zenodo preprint · <a href="https://doi.org/10.5281/zenodo.20032032">doi:10.5281/zenodo.20032032</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Code and data</h2>
+    <ol class="works">
+      <li>
+        <span class="year">repo</span>
+        <div>
+          <p class="work-title">fragility-paper</p>
+          <p class="work-meta">
+            Exact checks of whether a small game AI can lose to any equally strong opponent, and a
+            repair that fixes it with a handful of examples. Four games, CPU-only, with paper,
+            data and tests.
+            <br><a href="https://github.com/starlyn2010/fragility-paper">github.com/starlyn2010/fragility-paper</a>
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    This page lists public preprints and code only. Nothing here is peer reviewed unless the
+    venue says so. Last updated November 2026.
+  </footer>
+
+</main>
+</body>
+</html>
