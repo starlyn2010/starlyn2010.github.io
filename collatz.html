@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix laws for 3n + c — S. E. Rosario Reyes</title>
+<meta name="description" content="Exact prefix cylinder laws for the generalized Collatz family 3n + c: two Zenodo records (2026-05-05 and 2026-07-02), what is proved, what is checked, and what stays open.">
+<meta name="author" content="Starlyn Eliezer Rosario Reyes">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Prefix laws for Collatz-type orbits">
+<meta property="og:description" content="Exact residue-class laws for 3n + c, an exact negative-binomial prefix, and the honest boundary: the full orbit stays open.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f2ea'/%3E%3Ctext x='27' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='600' fill='%23191814'%3ES%3C/text%3E%3Ccircle cx='47' cy='45' r='4.5' fill='%239d2f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="mark" href="index.html">Rosario Reyes<span class="dot">.</span></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="collatz.html" class="active" aria-current="page">Collatz</a>
+    <a href="certificates.html" class="keep">Certificates</a>
+    <a href="about.html">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <header class="page-head">
+    <div class="field" aria-hidden="true"></div>
+    <p class="crumbs"><a href="index.html">Home</a><span>/</span>Collatz</p>
+    <p class="kicker">Arithmetic dynamics · 2026</p>
+    <h1>Prefix laws for<br>3<i>n</i> + <i>c</i></h1>
+    <p class="lead">
+      An orbit can be computed forever and still say nothing about the step after the last one
+      you ran. These two papers go the other way: fix a residue class modulo a power of two, and
+      the <span class="hl">low-order structure of the iterate stops being a mystery</span>.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#papers">The two records
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="certificates.html">Next topic: certificates
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <section>
+    <figure class="figframe reveal">
+      <div class="fig-head"><span>Fig. 1 — residue staircase</span><span class="a">v₂(n), n ≤ 64</span></div>
+      <canvas data-fig="v2" width="720" height="330" role="img" aria-label="Bar chart of the 2-adic valuation of n for n from 1 to 64"></canvas>
+      <figcaption class="figcap">
+        <span>2-adic valuation of <b>n</b> — the residue pattern the prefix laws describe</span>
+        <span>bars: v₂(n) ∈ 0…6</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="idea">
+    <div class="sec-head reveal"><span class="num">01</span><h2>The question</h2><span class="rule"></span></div>
+    <div class="split">
+      <div class="prose reveal">
+        <p>
+          Iterating a Collatz-type map is cheap; describing it is not. The work here starts from a
+          quantity that can be pinned down exactly: for the odd part of the map, the valuation
+          <i>K</i><sub><i>j</i></sub> = v₂(3·<i>T</i><sup><i>j</i></sup><sub>odd</sub>(<i>n</i>) + 1).
+          The first record proves that the event <i>K</i><sub><i>j</i></sub> = <i>k</i> is
+          equivalent to a single congruence modulo 2<sup><i>k</i>+1</sup>, and, by induction, that
+          <em>any</em> finite valuation sequence corresponds to exactly one odd residue class modulo
+          2<sup><i>S</i><sub><i>r</i></sub>+1</sup>. The exact negative-binomial distribution of the
+          prefix sum follows, together with a density-one discrepancy bound.
+        </p>
+        <p>
+          The second record asks whether that structure is special to Collatz. It is not: for
+          <i>c</i> ∈ {1, 5, 7, 11}, the same induction gives the closed form
+          <i>a</i><sub><i>k</i></sub>(<i>c</i>) ≡ 3<sup>−1</sup>(2<sup><i>k</i></sup> − <i>c</i>)
+          (mod 2<sup><i>k</i>+1</sup>), and the negative-binomial law is preserved identically.
+          The algebraic difficulty of Collatz is therefore separate from its combinatorial
+          difficulty — and the open frontier is the move from the prefix regime to the full orbit,
+          independently of <i>c</i>.
+        </p>
+        <p>
+          Nothing here claims to settle the Collatz conjecture. The claim is local and checkable:
+          on a fixed residue class, before anyone simulates the orbit, its prefix is already
+          determined. Both records state the boundary of that claim in the same place.
+        </p>
+      </div>
+      <aside class="aside reveal">
+        <div>
+          <h4>Proved</h4>
+          <ul>
+            <li>An exact prefix cylinder law, by induction<span>unique odd class mod 2^(S_r+1)</span></li>
+            <li>Exact negative-binomial prefix sum<span>preserved for every admissible c</span></li>
+            <li>A density-one discrepancy bound<span>Hoeffding and Chernoff</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Checked</h4>
+          <ul>
+            <li>4,999,944 orbits up to 10<sup>7</sup><span>no violation · C₉₅ = 0.300</span></li>
+            <li>More than 2,000,000 orbits over four <i>c</i><span>100% congruence accuracy</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Open</h4>
+          <ul>
+            <li>The move from the prefix regime to the full orbit<span>stated as open in both records</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="sec-head reveal"><span class="num">02</span><h2>The record</h2><span class="rule"></span></div>
+    <p class="sec-intro reveal">Two deposits on Zenodo, archived with a DOI and a fixed version. Dates are the publication dates on the records.</p>
+
+    <div class="entries">
+      <article class="entry reveal">
+        <div class="top">
+          <h3>Prefix Cylinder Laws for the Generalized Collatz Family 3<i>n</i> + <i>c</i>: Algebraic Structure Preservation and Computational Verification</h3>
+          <p class="stamp"><b>2026-07-02</b>Zenodo · v1.0</p>
+        </div>
+        <div class="body">
+          <p>
+            Generalizes the prefix cylinder law to the family 3<i>n</i> + <i>c</i> for
+            <i>c</i> ∈ {1, 5, 7, 11}. Theorem 6 gives the residue formula by induction; Corollary 9
+            shows the negative-binomial law survives unchanged. A 48-experiment matrix and more than
+            two million orbits back the algebra up.
+          </p>
+          <dl>
+            <div><dt>Published</dt><dd>2026-07-02</dd></div>
+            <div><dt>Version</dt><dd>1.0</dd></div>
+            <div><dt>License</dt><dd>CC BY 4.0</dd></div>
+            <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.21133798" target="_blank" rel="noopener">10.5281/zenodo.21133798</a></dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn" href="https://doi.org/10.5281/zenodo.21133798" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Open on Zenodo
+            </a>
+            <span class="chip">Zenodo</span>
+            <span class="chip">3<i>n</i> + <i>c</i></span>
+            <span class="chip">PDF</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry reveal">
+        <div class="top">
+          <h3>A Modular Residue Framework for Orbitwise 2-Adic Valuations in Collatz Sequences: Exact Prefix Laws, a Density-One Bound, and Large-Scale Validation</h3>
+          <p class="stamp"><b>2026-05-05</b>Zenodo · v1</p>
+        </div>
+        <div class="body">
+          <p>
+            The first record, and the one that sets the framework: the congruence behind every
+            valuation event, the exact prefix law, and a density-one discrepancy theorem. The
+            computational side covers twelve experiment matrices and an exhaustive sweep of
+            4,999,944 orbits below 10<sup>7</sup> with no violation of the bound.
+          </p>
+          <dl>
+            <div><dt>Published</dt><dd>2026-05-05</dd></div>
+            <div><dt>Version</dt><dd>v1</dd></div>
+            <div><dt>License</dt><dd>CC BY 4.0</dd></div>
+            <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.20032032" target="_blank" rel="noopener">10.5281/zenodo.20032032</a></dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn" href="https://doi.org/10.5281/zenodo.20032032" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Open on Zenodo
+            </a>
+            <span class="chip">Zenodo</span>
+            <span class="chip">2-adic</span>
+            <span class="chip">PDF</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="numrow reveal">
+      <div><b>2</b><span>Zenodo records</span></div>
+      <div><b>4</b><span>Values of c proved</span></div>
+      <div><b>4,999,944</b><span>Orbits checked below 10⁷</span></div>
+      <div><b>100%</b><span>Congruence accuracy</span></div>
+    </div>
+
+    <nav class="pager reveal" aria-label="Topic navigation">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Back to<strong>Home</strong></span>
+      </a>
+      <a class="next" href="certificates.html">
+        <span>Next topic<strong>Certificates</strong></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>
+      Public preprints and code only. Nothing here is peer reviewed unless the venue says so.
+      No trackers, no cookies, no analytics.
+    </p>
+    <p class="sig">S. E. Rosario Reyes · Santo Domingo · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

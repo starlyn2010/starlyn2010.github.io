@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — S. E. Rosario Reyes</title>
+<meta name="description" content="Starlyn Eliezer Rosario Reyes, independent researcher in Santo Domingo: machine learning and software engineering, working in arithmetic dynamics and on the reliability of learned policies.">
+<meta name="author" content="Starlyn Eliezer Rosario Reyes">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="About — S. E. Rosario Reyes">
+<meta property="og:description" content="Independent researcher in Santo Domingo. Public preprints, public code, and failures reported as failures.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f2ea'/%3E%3Ctext x='27' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='600' fill='%23191814'%3ES%3C/text%3E%3Ccircle cx='47' cy='45' r='4.5' fill='%239d2f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="mark" href="index.html">Rosario Reyes<span class="dot">.</span></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="collatz.html">Collatz</a>
+    <a href="certificates.html" class="keep">Certificates</a>
+    <a href="about.html" class="active" aria-current="page">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <header class="page-head">
+    <div class="field" aria-hidden="true"></div>
+    <p class="crumbs"><a href="index.html">Home</a><span>/</span>About</p>
+    <p class="kicker">Santo Domingo · Dominican Republic</p>
+    <h1>Working alone,<br><span class="last">in public</span></h1>
+    <p class="lead">
+      I work without institutional affiliation from Santo Domingo. My training is in machine
+      learning and software engineering; my research sits between arithmetic dynamics and the
+      reliability of learned policies — two fields that rarely meet, but share a habit of promising
+      more than they can check.
+    </p>
+  </header>
+
+  <section>
+    <div class="split">
+      <div class="prose reveal">
+        <p class="dropcap">
+          The Collatz work is an attempt to say something <em>exact</em> about orbits that no one can
+          follow to the end: fixed classes of residues in which the first steps are completely
+          determined, laws that survive the move from Collatz to the whole family 3<i>n</i> + <i>c</i>,
+          and large-scale verification of where the laws hold and where they do not.
+        </p>
+        <p>
+          The policy work is narrower in scope but harder to keep honest. A network that never loses
+          a game against itself can still lose to an equally strong opponent, because “equally
+          strong” hides a tie-break. Computing the exact worst case over every tie-break turns an
+          invisible failure into a finite, enumerable frontier — and then the same object can be
+          used to repair the policy with a handful of examples chosen by the certificate rather than
+          at random.
+        </p>
+        <p>
+          Both lines end at a boundary I try to state instead of blur. In the Collatz records, the
+          move from the prefix regime to the full orbit is open. In the certificate paper, the
+          progress guarantee does not survive a reward-trained arm whose rounds are not exact, and
+          the arm is reported as a failure — with an exact replication to show the failure is real.
+          The site exists so that both the results and the boundaries can be checked from outside.
+        </p>
+      </div>
+
+      <aside class="aside reveal">
+        <div>
+          <h4>Now · 2026-11</h4>
+          <ul>
+            <li>Exact endgame certificates at twelve empty cells<span>7×6 · 22 repaired arms</span></li>
+            <li>Fourteen empty cells: four arms run<span>none certifies — reported as such</span></li>
+            <li>The reward-trained 4×4 arm, integrated<span>2026-11-18 · 40 rounds · replicated</span></li>
+            <li>A journal-format edition of the certificate paper<span>in preparation</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Elsewhere</h4>
+          <ul>
+            <li><a href="https://orcid.org/0009-0009-8597-5939" target="_blank" rel="me noopener">ORCID</a><span>0009-0009-8597-5939</span></li>
+            <li><a href="https://github.com/starlyn2010" target="_blank" rel="me noopener">GitHub</a><span>@starlyn2010</span></li>
+            <li><a href="mailto:starlyneliezerrosario@gmail.com">Email</a><span>starlyneliezerrosario@gmail.com</span></li>
+            <li><a href="https://doi.org/10.5281/zenodo.21133798" target="_blank" rel="noopener">Zenodo · Collatz II</a><span>2026-07-02</span></li>
+            <li><a href="https://doi.org/10.5281/zenodo.20032032" target="_blank" rel="noopener">Zenodo · Collatz I</a><span>2026-05-05</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="colophon">
+    <div class="sec-head reveal"><span class="num">01</span><h2>Colophon</h2><span class="rule"></span></div>
+    <ol class="method reveal">
+      <li>
+        <span class="k">No build step</span>
+        <p>Four pages, one stylesheet, one script, no framework. The figures are drawn on canvas at read time from numbers printed in the HTML.</p>
+      </li>
+      <li>
+        <span class="k">No tracking</span>
+        <p>No external fonts, no cookies, no analytics. The only stored value is your theme choice, in local storage.</p>
+      </li>
+      <li>
+        <span class="k">Traceable numbers</span>
+        <p>Every count comes from an archived record or from a JSON in the public repository. If a number here drifts from the archive, the archive wins.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="numrow reveal">
+      <div><b>3</b><span>Zenodo records</span></div>
+      <div><b>2</b><span>Papers in the Collatz line</span></div>
+      <div><b>1</b><span>Certificate paper</span></div>
+      <div><b>0</b><span>Institutional ties</span></div>
+    </div>
+
+    <nav class="pager reveal" aria-label="Page navigation">
+      <a href="certificates.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Previous<strong>Certificates</strong></span>
+      </a>
+      <a class="next" href="index.html">
+        <span>Back to<strong>Home</strong></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>
+      Public preprints and code only. Nothing here is peer reviewed unless the venue says so.
+      No trackers, no cookies, no analytics.
+    </p>
+    <p class="sig">S. E. Rosario Reyes · Santo Domingo · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

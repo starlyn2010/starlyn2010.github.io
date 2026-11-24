@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates for game-playing policies — S. E. Rosario Reyes</title>
+<meta name="description" content="Exact worst-case certificates for recurrent policies trained against strong teachers: minimax is a value, not a policy — and the certificate is also a repair map.">
+<meta name="author" content="Starlyn Eliezer Rosario Reyes">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Certificates for game-playing policies">
+<meta property="og:description" content="Certify, then repair: exact worst-case guarantees over every tie-break, and the honest failure of the loop on a reward-trained arm.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f2ea'/%3E%3Ctext x='27' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='42' font-weight='600' fill='%23191814'%3ES%3C/text%3E%3Ccircle cx='47' cy='45' r='4.5' fill='%239d2f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="mark" href="index.html">Rosario Reyes<span class="dot">.</span></a>
+  <nav class="nav" aria-label="Pages">
+    <a href="index.html">Home</a>
+    <a href="collatz.html">Collatz</a>
+    <a href="certificates.html" class="active" aria-current="page">Certificates</a>
+    <a href="about.html">About</a>
+    <button class="toggle" id="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <header class="page-head">
+    <div class="field" aria-hidden="true"></div>
+    <p class="crumbs"><a href="index.html">Home</a><span>/</span>Certificates</p>
+    <p class="kicker">Learning theory · 2026</p>
+    <h1>Certificates for<br>game-playing policies</h1>
+    <p class="lead">
+      A network that draws every game against its teacher can still lose to a teacher of the same
+      depth that only breaks ties differently. Minimax is a <span class="hl">value, not a policy</span>.
+      The certificate computes the exact worst case over every tie-break — and then doubles as a
+      repair map.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#paper">The record
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn" href="https://github.com/starlyn2010/fragility-paper" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        Source and data
+      </a>
+    </div>
+  </header>
+
+  <section>
+    <figure class="figframe reveal">
+      <div class="fig-head"><span>Fig. 1 — repair loop</span><span class="a">4×4 · REINFORCE · 4,245 params</span></div>
+      <canvas data-fig="repair" data-seq="108,76,97,51,64,66,79,60,76,51,32,24,33,31,23,28,21,64,47,27,22,11,16,10,9,7,7,4,13,6,6,15,14,13,23,13,25,19,19,18,17" width="920" height="360" role="img" aria-label="Line chart of violating histories per certificate for the reward-trained 4 by 4 arm: 108 at the base, a minimum of 4 at round 27, and 17 at the cap"></canvas>
+      <figcaption class="figcap">
+        <span>Violating histories at each certificate · <b>41 certificates over 40 refits</b></span>
+        <span>108 → 4 at round 27 · 17 at the cap</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="idea">
+    <div class="sec-head reveal"><span class="num">01</span><h2>The claim</h2><span class="rule"></span></div>
+    <div class="split">
+      <div class="prose reveal">
+        <p>
+          The starting observation is that minimax returns a value, not a move. At 44.7% of the
+          teacher's decisions in this game more than one move is optimal — mean 1.95, up to nine at
+          the opening — and a fixed-teacher evaluation never sees which tie-break was used. Nine
+          recurrent checkpoints draw 100% against the depth-6 teacher they trained against, and a
+          median 24.3% against twins with the same depth and value function that differ only in
+          how they break ties. The 75.8-point collapse is not a depth artifact and not teacher noise.
+        </p>
+        <p>
+          The certificate replaces sampling with an exact backward induction over <em>all</em>
+          optimal teachers. It returns the worst-case draw rate <i>W</i>, the best case <i>B</i>,
+          and the mean <i>D̄</i> over the uniform teacher. Every fixed-trained checkpoint has
+          <i>W</i> = 0 and <i>B</i> = 1: its 100% first-move result is one end of an interval, not
+          the typical case.
+        </p>
+        <p>
+          The certificate is also a repair map. A policy that is optimal on its own optimal-play
+          frontier cannot lose, so that frontier is a sufficient training set. Seven histories take
+          one checkpoint from <i>W</i> = 0 to <i>W</i> = 1; five repair a GRU trained on all 180,361
+          histories; three repair a model that loses to every optimal teacher. Matched random
+          aggregation with the same number of states never certifies.
+        </p>
+        <p>
+          The arm in the figure is where the loop stops behaving as advertised. Its frontier falls
+          from 108 to 4 by round 27, and the cap ends it at 17: <i>W</i> = 0 in all 40 certificates.
+          Each refit is tested on a replay and an aggregate together, and a 66,297-history replay
+          never passes that test, so 38 of 40 certificates find between 1 and 92 wrong decisions on
+          the aggregate the previous refit was trained on. Repeating the arm from scratch — with a
+          checkpoint before every refit — reproduced all 40 logged numeric fields exactly, so the
+          trajectory is reproducible even where the clock is not.
+        </p>
+      </div>
+      <aside class="aside reveal">
+        <div>
+          <h4>Key numbers</h4>
+          <ul>
+            <li><strong>44.7%</strong> of teacher decisions have more than one optimal move<span>mean 1.95 · up to 9 at the opening</span></li>
+            <li><strong>100% → 24.3%</strong> draws: fixed teacher vs tie-breaking twins<span>median over nine checkpoints</span></li>
+            <li><strong>0 / 1</strong> worst-case / best-case draw rate<span>every fixed-trained checkpoint</span></li>
+            <li><strong>0 of 22</strong> repaired arms reach the worst case on the blind suite<span>7×6 · forty positions</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Repair, by history count</h4>
+          <ul>
+            <li><strong>7</strong> take one checkpoint from <i>W</i> = 0 to <i>W</i> = 1</li>
+            <li><strong>5</strong> repair the GRU trained on 180,361 histories</li>
+            <li><strong>3</strong> repair a model that loses to every optimal teacher</li>
+            <li><strong>39–53</strong> states for the Bayes-adaptive RPS certificate, in all three seeds</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <ol class="method reveal">
+      <li>
+        <span class="k">01 · Certify</span>
+        <p>Solve the game exactly and take the worst case over every tie-break — one number, no sampling, no estimate.</p>
+      </li>
+      <li>
+        <span class="k">02 · Repair</span>
+        <p>Add only the histories the certificate names, refit the same-size model, certify again; stop when the frontier is empty — or when the cap ends the arm.</p>
+      </li>
+      <li>
+        <span class="k">03 · Verify</span>
+        <p>Re-derive the claim from the saved weights with an independent recursion that never sees the training loop.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="paper">
+    <div class="sec-head reveal"><span class="num">02</span><h2>The record</h2><span class="rule"></span></div>
+    <p class="sec-intro reveal">One paper, one earlier deposit, one public repository. The current paper lives in the repository, not on Zenodo.</p>
+
+    <div class="entries">
+      <article class="entry reveal">
+        <div class="top">
+          <h3>Certify, Then Repair: Exact Worst-Case Guarantees for Recurrent Policies Trained Against Strong Teachers</h3>
+          <p class="stamp"><b>2026-10-30</b>Paper · v2.0.0</p>
+        </div>
+        <div class="body">
+          <p>
+            The current version: the tie-break observation, the exact certificate over all optimal
+            teachers, certificate-guided repair with matched controls, the 7×6 endgame ladder, and
+            the reward-trained arm that exposes where the progress argument breaks. A journal-format
+            edition is in preparation.
+          </p>
+          <dl>
+            <div><dt>Paper date</dt><dd>2026-10-30</dd></div>
+            <div><dt>Pages</dt><dd>33</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Status</dt><dd>Not peer reviewed</dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn" href="https://github.com/starlyn2010/fragility-paper/blob/main/paper/paper_v2.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v5h5M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+              Read the PDF
+            </a>
+            <a class="btn" href="https://github.com/starlyn2010/fragility-paper/blob/main/paper/paper_v2.tex" target="_blank" rel="noopener">LaTeX source</a>
+            <span class="chip">33 pages</span>
+            <span class="chip">v2.0.0</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry reveal">
+        <div class="top">
+          <h3>The Fragility of Optimal-Agent Training: Continuous-Time Dynamics and Adaptive Computation as Heuristic Regularizers in Edge AI</h3>
+          <p class="stamp"><b>2026-06-30</b>Zenodo · v1</p>
+        </div>
+        <div class="body">
+          <p>
+            The deposit this line of work grew out of: nine lightweight recurrent agents trained
+            against a near-perfect minimax opponent, three pathologies (an ACT hardware paradox,
+            latent-space fragmentation, negative transfer), and the first statement of the
+            tie-break problem. It is the v1 of the project — the certificate paper is not on Zenodo,
+            so for the current version the repository and the PDF are the record.
+          </p>
+          <dl>
+            <div><dt>Published</dt><dd>2026-06-30</dd></div>
+            <div><dt>License</dt><dd>CC BY 4.0</dd></div>
+            <div><dt>DOI</dt><dd><a href="https://doi.org/10.5281/zenodo.21077402" target="_blank" rel="noopener">10.5281/zenodo.21077402</a></dd></div>
+          </dl>
+          <div class="links">
+            <a class="btn" href="https://doi.org/10.5281/zenodo.21077402" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              Open on Zenodo
+            </a>
+            <span class="chip">Zenodo</span>
+            <span class="chip">v1 · 2026-06-30</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry reveal">
+        <div class="top">
+          <h3>fragility-paper — solvers, replay, certificate loop, verifier</h3>
+          <p class="stamp"><b>2026-11-18</b>GitHub · public</p>
+        </div>
+        <div class="body">
+          <p>
+            The apparatus behind every number on this page: exact game solvers, a canonical replay
+            of each learner board, the certificate-and-repair loop, matched random controls, and a
+            verifier that re-derives each claim from saved weights without the training loop's
+            bookkeeping. Scripts that print the paper's numbers exit non-zero if the archived JSONs
+            drift.
+          </p>
+          <div class="links">
+            <a class="btn" href="https://github.com/starlyn2010/fragility-paper" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              github.com/starlyn2010/fragility-paper
+            </a>
+            <span class="chip"><b>192</b> tests</span>
+            <span class="chip"><b>4</b> games</span>
+            <span class="chip"><b>1</b> core · no GPU</span>
+            <span class="chip">Apache-2.0</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="numrow reveal">
+      <div><b>4</b><span>Games certified</span></div>
+      <div><b>22</b><span>Repaired arms in the 7×6 ladder</span></div>
+      <div><b>192</b><span>Tests in the public repo</span></div>
+      <div><b>1</b><span>CPU core, no GPU</span></div>
+    </div>
+
+    <nav class="pager reveal" aria-label="Topic navigation">
+      <a href="collatz.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Previous topic<strong>Collatz</strong></span>
+      </a>
+      <a class="next" href="about.html">
+        <span>Next<strong>About</strong></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>
+      Public preprints and code only. Nothing here is peer reviewed unless the venue says so.
+      No trackers, no cookies, no analytics.
+    </p>
+    <p class="sig">S. E. Rosario Reyes · Santo Domingo · <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
