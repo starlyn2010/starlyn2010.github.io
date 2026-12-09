@@ -10,6 +10,7 @@ no build step, no dependencies, no trackers, no cookies.
 | `index.html` | Home: hero, the Collatz orbit, the two topics, dated record |
 | `collatz.html` | Prefix laws for 3n + c — two Zenodo records |
 | `certificates.html` | Certificates for game-playing policies — paper, v1 deposit, code |
+| `journal.html` | The Archives: journal entries - MIT path, the Collatz ghost, work and identity |
 | `about.html` | Bio, current work, colophon |
 
 `assets/style.css` holds the light/dark tokens and every component;
